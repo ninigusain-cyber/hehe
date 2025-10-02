@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For My Love 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">    
+  <style>
+    body {
+      margin: 0; 
+      padding: 0;
+      font-family: 'Pacifico', cursive;
+      text-align: center;
+      background: #fff0f6;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    .page {
+      display: none;
+      padding: 20px;
+      width: 90%;
+      max-width: 700px;
+      background: rgba(255,255,255,0.9);
+      border-radius: 25px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    .active { display: block; }
+
+    h1, h2, p { color: #d6336c; }
+
+    button {
+      padding: 12px 25px;
+      font-size: 20px;
+      border-radius: 20px;
+      border: none;
+      background: #ff6bcb;
+      color: white;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: 0.3s;
+    }
+    button:hover { background: #ff4081; transform: scale(1.05); }
+
+    input {
+      padding: 10px;
+      font-size: 18px;
+      border-radius: 15px;
+      border: 2px solid #ff99ac;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .gift-box {
+      font-size: 100px;
+      cursor: pointer;
+      animation: bounce 1s infinite;
+      margin-top: 20px;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .letter {
+      display: none;
+      background: #fff;
+      border-radius: 20px;
+      padding: 30px;
+      margin: 20px auto;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 0.6s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .letter.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .ring-box {
+      font-size: 120px;
+      margin: 30px 0;
+      cursor: pointer;
+      animation: glow 2s infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 5px #ff4d6d, 0 0 15px #ff4d6d; }
+      to { text-shadow: 0 0 20px #ff99ac, 0 0 30px #ff4d6d; }
+    }
+
+    .confetti {
+      position: fixed;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: pink;
+      animation: fall 5s linear forwards;
+      z-index: 1000;
+    }
+    @keyframes fall {
+      to { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+
+    #yayText {
+      display: none;
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 60px;
+      color: #ff6bcb;
+      text-shadow: 2px 2px 10px #fff0f6;
+      z-index: 600;
+    }
+
+    .gallery {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .gallery img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .gallery img:hover { transform: scale(1.1); }
+
+    #lightbox {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0,0,0,0.8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      z-index: 1000;
+    }
+    #lightbox img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page 1 -->
+  <div class="page active" id="page1">
+    <h1>Hi Love 💖</h1>
+    <p>Enter your favourite colour:</p>
+    <input type="text" id="colorInput">
+    <br><button onclick="nextPage(2)">Next ➡️</button>
+  </div>
+
+  <!-- Page 2 -->
+  <div class="page" id="page2">
+    <h1>Now... 💭</h1>
+    <p>Enter our Anniversary Date:</p>
+    <input type="text" id="dateInput" placeholder="DD/MM/YYYY">
+    <br><button onclick="nextPage(4)">Next ➡️</button>
+  </div>
+
+  <!-- Page 4: Gift Box -->
+  <div class="page" id="page4">
+    <h1>Click the gift 🎁</h1>
+    <div class="gift-box" onclick="openGift()">🎁</div>
+
+    <div class="letter" id="letter">
+      <h2>My Dearest 💌</h2>
+      <p>
+        From the day we met till today, every moment with you is my favorite.  
+        You make me feel loved in ways I never imagined possible.  
+        I LOVE YOU SOO MUCH !!!! 💌💌  
+        Still remember how we met on Holi and my heart just stayed with you forever..!!  
+        And here we are completing one year!!  
+        I’m so lucky to call you mine forever 💖
+      </p>
+
+      <!-- Gallery -->
+      <div class="gallery">
+        <img src="s1.jpg" alt="Memory 1" onclick="openLightbox(this.src)">
+        <img src="s2.jpg" alt="Memory 2" onclick="openLightbox(this.src)">
+        <img src="s3.jpg" alt="Memory 3" onclick="openLightbox(this.src)">
+        <img src="s4.jpg" alt="Memory 4" onclick="openLightbox(this.src)">
+        <img src="s5.jpg" alt="Memory 5" onclick="openLightbox(this.src)">
+      </div>
+
+      <button onclick="nextPage(5)">Next ➡️</button>
+    </div>
+  </div>
+
+  <!-- Page 5: Proposal -->
+  <div class="page" id="page5">
+    <h1>Will you choose to stay with Nini forever? 💍</h1>
+    <div class="ring-box">💍</div>
+    <button onclick="yesChoice()">Yes 💖</button>
+    <button onclick="noChoice()">No 🙈</button>
+  </div>
+
+  <!-- Page 6: Celebration -->
+  <div class="page" id="page6">
+    <div id="yayText">Yeyyy! 💖💖</div>
+  </div>
+
+  <!-- Page 7: No Choice -->
+  <div class="page" id="page7">
+    <h1>You don’t have a choice 😘 shhh...</h1>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" onclick="closeLightbox()" style="display:none;">
+    <img id="lightbox-img" src="">
+  </div>
+
+  <script>
+    function nextPage(num){
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page' + num).classList.add('active');
+    }
+
+    function openGift(){
+      const letter = document.getElementById('letter');
+      letter.classList.add('show');
+
+      for(let i=0;i<30;i++){
+        const c = document.createElement('div');
+        c.className='confetti';
+        c.style.left=Math.random()*window.innerWidth+'px';
+        c.style.backgroundColor=['#ff6bcb','#ffd6e8','#ff99ac'][Math.floor(Math.random()*3)];
+        c.style.top='-10px';
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),5000);
+      }
+    }
+
+    function yesChoice(){
+      nextPage(6);
+      const text = document.getElementById('yayText');
+      text.style.display = 'block';
+
+      for(let i=0;i<50;i++){
+        const c = document.createElement('div');
+        c.className='confetti';
+        c.style.left=Math.random()*window.innerWidth+'px';
+        c.style.backgroundColor=['#ff6bcb','#ffd6e8','#ff99ac','#ff99ff','#ff4d6d'][Math.floor(Math.random()*5)];
+        c.style.top='-10px';
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),5000);
+      }
+    }
+
+    function noChoice(){ nextPage(7); }
+
+    function openLightbox(src){
+      const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      img.src = src;
+      lb.style.display='flex';
+    }
+    function closeLightbox(){ document.getElementById('lightbox').style.display='none'; }
+  </script>
+
+</body>
+</html>
